@@ -1,0 +1,245 @@
+/* Reset & Base Styles */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Light mode overrides for simplicity based on previous file content, 
+   but keeping it neutral or explicitly light if requested? 
+   The prompt didn't specify dark/light, but mentioned specific colors (Red/Green/White).
+   I will make it look clean with a light theme default for the "Cards" as requested 
+   (white components on gray bg is standard). 
+   Let's stick to a clean light theme for the UI components.
+*/
+body {
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* Container */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #1f1f1f;
+  margin-bottom: 1.5rem;
+}
+
+/* Cards */
+.card {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Balance Card Specifics */
+.balance-card h2 {
+  margin: 0;
+  color: #1890ff;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+/* Actions Card Specifics */
+.actions h3 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+/* Forms */
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #40a9ff;
+  outline: none;
+}
+
+/* Buttons */
+.button-group {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(100%);
+}
+
+.btn-add {
+  background-color: #52c41a;
+  color: white;
+}
+
+.btn-add:hover:not(:disabled) {
+  background-color: #389e0d;
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.4);
+}
+
+.btn-deduct {
+  background-color: #ff4d4f;
+  color: white;
+}
+
+.btn-deduct:hover:not(:disabled) {
+  background-color: #cf1322;
+  box-shadow: 0 2px 8px rgba(255, 77, 79, 0.4);
+}
+
+/* Offers Grid */
+.offers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 600px) {
+  .offers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Offer Item */
+.offer-item {
+  background-color: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  /* For grid interactions */
+  transition: transform 0.2s;
+  box-sizing: border-box;
+}
+
+.offer-item:hover {
+  transform: translateY(-2px);
+  border-color: #1890ff;
+}
+
+.offer-header {
+  margin-bottom: 10px;
+}
+
+.offer-title {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.offer-source {
+  display: inline-block;
+  font-size: 0.75rem;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid #d9d9d9;
+}
+
+.offer-points {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #52c41a;
+  text-align: right;
+  margin-top: auto;
+  /* Push to bottom */
+}
+
+/* Loading & Error */
+.loading {
+  color: #8c8c8c;
+  font-style: italic;
+  text-align: center;
+  padding: 10px;
+}
+
+.error-alert {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #ff4d4f;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+  font-weight: bold;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
